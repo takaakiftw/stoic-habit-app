@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>徳の記録 — ストア哲学の日々</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stone-900:#1c1f22;
+    --stone-800:#262a2e;
+    --stone-700:#333840;
+    --wax-parchment:#e9e2d0;
+    --wax-parchment-dim:#d8cfb8;
+    --bronze:#8a7350;
+    --bronze-bright:#b9995f;
+    --verdigris:#5f8a7a;
+    --verdigris-dim:#3f5f54;
+    --ink:#2a241c;
+    --danger:#9c5b4a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top, #2a2f34 0%, var(--stone-900) 55%),
+      var(--stone-900);
+    color:var(--wax-parchment);
+    font-family:'Spectral', serif;
+    min-height:100vh;
+    padding:32px 16px 80px;
+    line-height:1.5;
+  }
+  .wrap{max-width:720px;margin:0 auto;}
+
+  /* ---------- header ---------- */
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    border-bottom:1px solid var(--stone-700);
+    padding-bottom:20px;
+    margin-bottom:28px;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--bronze-bright);
+    margin:0 0 6px;
+  }
+  h1{
+    font-family:'Cinzel', serif;
+    font-weight:700;
+    font-size:clamp(26px,4.5vw,36px);
+    letter-spacing:.03em;
+    margin:0;
+    color:var(--wax-parchment);
+  }
+  .streak-badge{
+    text-align:right;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .streak-num{
+    font-size:30px;
+    color:var(--bronze-bright);
+    font-weight:500;
+    line-height:1;
+  }
+  .streak-label{font-size:11px;color:#9a9488;letter-spacing:.08em;text-transform:uppercase;}
+
+  /* ---------- quote ---------- */
+  .quote-card{
+    background:linear-gradient(135deg,var(--stone-800),#202427);
+    border:1px solid var(--stone-700);
+    border-left:3px solid var(--verdigris);
+    padding:22px 24px;
+    border-radius:2px;
+    margin-bottom:32px;
+  }
+  .quote-text{
+    font-style:italic;
+    font-size:18px;
+    color:var(--wax-parchment);
+    margin:0 0 8px;
+  }
+  .quote-attr{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--verdigris);
+    letter-spacing:.05em;
+  }
+
+  /* ---------- section shell ---------- */
+  section.block{margin-bottom:36px;}
+  .block-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .block-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--bronze);
+    border:1px solid var(--bronze);
+    border-radius:50%;
+    width:22px;height:22px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .block-title{
+    font-family:'Cinzel', serif;
+    font-size:17px;
+    letter-spacing:.03em;
+    color:var(--wax-parchment);
+    margin:0;
+  }
+  .block-sub{
+    font-size:13px;
+    color:#9a9488;
+    margin:2px 0 0 32px;
+  }
+
+  textarea{
+    width:100%;
+    background:var(--stone-800);
+    border:1px solid var(--stone-700);
+    color:var(--wax-parchment);
+    font-family:'Spectral', serif;
+    font-size:15px;
+    padding:14px;
+    border-radius:2px;
+    resize:vertical;
+    min-height:64px;
+    margin-top:8px;
+  }
+  textarea:focus{outline:2px solid var(--verdigris);outline-offset:1px;}
+  textarea::placeholder{color:#6b6558;}
+
+  /* ---------- virtues ---------- */
+  .virtue-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  @media(max-width:480px){.virtue-grid{grid-template-columns:1fr;}}
+  .virtue-card{
+    background:var(--stone-800);
+    border:1px solid var(--stone-700);
+    padding:16px;
+    border-radius:2px;
+  }
+  .virtue-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .virtue-desc{
+    font-size:12.5px;
+    color:#a49d8e;
+    margin:0 0 12px;
+    line-height:1.4;
+    min-height:34px;
+  }
+  .virtue-icon{font-size:20px;}
+  .virtue-name{font-family:'Cinzel',serif;font-size:14px;letter-spacing:.02em;}
+  .virtue-name small{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8a8478;letter-spacing:.05em;margin-top:2px;}
+  .dots{display:flex;gap:6px;}
+  .dot{
+    width:24px;height:24px;
+    border-radius:50%;
+    border:1px solid var(--bronze);
+    background:transparent;
+    cursor:pointer;
+    transition:background .15s, transform .1s;
+  }
+  .dot:hover{transform:scale(1.1);}
+  .dot.filled{background:var(--bronze-bright);border-color:var(--bronze-bright);}
+
+  /* ---------- seal / complete button ---------- */
+  .seal-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:28px 0 8px;
+  }
+  .seal{
+    width:96px;height:96px;
+    border-radius:50%;
+    border:2px solid var(--bronze);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cinzel',serif;
+    font-size:12px;
+    text-align:center;
+    color:var(--bronze-bright);
+    cursor:pointer;
+    background:radial-gradient(circle at 35% 30%, #3a3128, var(--stone-800));
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s;
+    line-height:1.3;
+    letter-spacing:.05em;
+    user-select:none;
+  }
+  .seal:hover{transform:scale(1.04);}
+  .seal.stamped{
+    background:radial-gradient(circle at 35% 30%, var(--bronze-bright), var(--bronze));
+    color:var(--stone-900);
+    border-color:var(--bronze-bright);
+    box-shadow:0 0 0 6px rgba(185,153,95,.12);
+    animation:stamp .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes stamp{
+    0%{transform:scale(1.5);opacity:.3;}
+    60%{transform:scale(.92);}
+    100%{transform:scale(1);}
+  }
+  .seal-caption{
+    margin-top:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:#8a8478;
+    letter-spacing:.05em;
+  }
+
+  /* ---------- calendar heatmap ---------- */
+  .cal-grid{
+    display:grid;
+    grid-template-columns:repeat(10,1fr);
+    gap:6px;
+    margin-top:10px;
+  }
+  .cal-cell{
+    aspect-ratio:1;
+    border-radius:2px;
+    background:var(--stone-800);
+    border:1px solid var(--stone-700);
+  }
+  .cal-cell.done{background:var(--verdigris-dim);border-color:var(--verdigris);}
+  .cal-cell.today{outline:1.5px solid var(--bronze-bright);}
+
+  /* ---------- save state ---------- */
+  .save-note{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--verdigris);
+    text-align:center;
+    min-height:16px;
+    margin-top:24px;
+    opacity:0;
+    transition:opacity .3s;
+  }
+  .save-note.show{opacity:1;}
+
+  @media (prefers-reduced-motion: reduce){
+    .seal, .seal.stamped{animation:none;transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <p class="eyebrow" id="todayLabel">—</p>
+      <h1>徳の記録</h1>
+    </div>
+    <div class="streak-badge">
+      <div class="streak-num" id="streakNum">0</div>
+      <div class="streak-label">日 連続</div>
+    </div>
+  </header>
+
+  <div class="quote-card">
+    <p class="quote-text" id="quoteText">読み込み中…</p>
+    <p class="quote-attr" id="quoteAttr"></p>
+  </div>
+
+  <section class="block">
+    <div class="block-head">
+      <span class="block-num">1</span>
+      <h2 class="block-title">朝 — コントロールの二分法</h2>
+    </div>
+    <p class="block-sub">今日、自分の力で変えられることは何か。変えられないことは手放す。</p>
+    <textarea id="controlInput" placeholder="例:会議での自分の準備と態度はコントロールできる。相手の反応はできない。"></textarea>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <span class="block-num">2</span>
+      <h2 class="block-title">四つの徳 — 今日の実践度</h2>
+    </div>
+    <p class="block-sub" id="scaleHint">1〜5の円で、今日どれだけその徳を意識して行動できたかを記録する。</p>
+    <div class="virtue-grid" id="virtueGrid"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <span class="block-num">3</span>
+      <h2 class="block-title">夜 — 内省</h2>
+    </div>
+    <p class="block-sub">眠る前、一日を静かに振り返る三つの問い。</p>
+    <textarea id="goodInput" placeholder="今日、うまくできたことは?"></textarea>
+    <textarea id="improveInput" placeholder="今日、改めるべきだったことは?" style="margin-top:10px;"></textarea>
+    <textarea id="tomorrowInput" placeholder="明日、どう在りたいか?" style="margin-top:10px;"></textarea>
+  </section>
+
+  <div class="seal-wrap">
+    <div class="seal" id="sealBtn">記録を<br>確定する</div>
+    <div class="seal-caption" id="sealCaption">タップすると今日の記録が確定し、連続日数にカウントされます</div>
+  </div>
+
+  <section class="block">
+    <div class="block-head">
+      <span class="block-num">4</span>
+      <h2 class="block-title">この30日</h2>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+  </section>
+
+  <div class="save-note" id="saveNote">記録しました</div>
+
+</div>
+
+<script>
+(function(){
+  const QUOTES = [
+    {t:"あなたを傷つけるのは出来事そのものではなく、それについてのあなたの判断である。判断を変えれば、心は静まる。", a:"— ストア派の教え(エピクテトス的発想より)"},
+    {t:"支配できるものと支配できないものを分けよ。前者に力を注ぎ、後者は天に委ねよ。それが心の自由への道である。", a:"— コントロールの二分法"},
+    {t:"障害となるものは、しばしばそのまま道となる。行く手を阻む石を、次の一歩の足場に変えよ。", a:"— ストア派の実践知"},
+    {t:"一日の終わりに、自らを裁判官として問え。今日どこで踏み外し、どこで踏みとどまったか。", a:"— セネカ的な夜の内省"},
+    {t:"財産でも名声でもなく、正しく判断し、正しく行動する力こそが、誰にも奪えないあなたの持ち物である。", a:"— ストア派の教え"},
+    {t:"死を忘れずにいることは、絶望のためではない。今この瞬間を軽んじないための、静かな警告である。", a:"— メメント・モリの精神"},
+    {t:"怒りは他人が与えるものではなく、自分の中で選び取るものだ。その選択の一瞬に、自由がある。", a:"— ストア派の感情論"},
+    {t:"徳とは大きな一度の決断ではなく、毎朝繰り返される小さな選択の積み重ねである。", a:"— 習慣としての徳"}
+  ];
+
+  const VIRTUES = [
+    {key:"wisdom",   icon:"🦉", name:"智慧", sub:"SOPHIA",
+      desc:"焦らず、状況を正しく見極めて判断できたか"},
+    {key:"courage",  icon:"⚔️", name:"勇気", sub:"ANDREIA",
+      desc:"恐れや不安があっても、正しいと思う行動を取れたか"},
+    {key:"justice",  icon:"⚖️", name:"正義", sub:"DIKAIOSYNE",
+      desc:"他者に対して公正・誠実に接することができたか"},
+    {key:"temperance",icon:"🏺", name:"節制", sub:"SOPHROSYNE",
+      desc:"衝動や欲求に流されず、節度を保てたか"}
+  ];
+  const SCALE_HINT = "1 = ほとんど意識できなかった　→　5 = 十分に体現できた";
+
+  const $ = (id) => document.getElementById(id);
+  const pad = n => String(n).padStart(2,'0');
+  const dateKey = (d) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const todayKey = dateKey(new Date());
+
+  // ---------- storage shim (localStorage, for standalone/GitHub Pages hosting) ----------
+  const storage = {
+    async get(key){
+      const raw = localStorage.getItem(key);
+      if(raw === null) return null;
+      return {key, value: raw};
+    },
+    async set(key, value){
+      localStorage.setItem(key, value);
+      return {key, value};
+    }
+  };
+
+  let state = {
+    control:"", virtues:{wisdom:0,courage:0,justice:0,temperance:0},
+    good:"", improve:"", tomorrow:"", completed:false
+  };
+  let saveTimer = null;
+
+  // ---------- header ----------
+  $('todayLabel').textContent = new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+
+  // ---------- quote ----------
+  const dayIndex = Math.floor(Date.now()/86400000) % QUOTES.length;
+  $('quoteText').textContent = QUOTES[dayIndex].t;
+  $('quoteAttr').textContent = QUOTES[dayIndex].a;
+
+  // ---------- virtues UI ----------
+  $('scaleHint').innerHTML = `各項目の説明を読み、今日の行動を思い出しながら円を選ぶ。<br><span style="color:#7d7768;">${SCALE_HINT}</span>`;
+  const grid = $('virtueGrid');
+  VIRTUES.forEach(v=>{
+    const card = document.createElement('div');
+    card.className = 'virtue-card';
+    card.innerHTML = `
+      <div class="virtue-top">
+        <span class="virtue-icon">${v.icon}</span>
+        <span class="virtue-name">${v.name}<small>${v.sub}</small></span>
+      </div>
+      <p class="virtue-desc">${v.desc}</p>
+      <div class="dots" data-key="${v.key}">
+        ${[1,2,3,4,5].map(n=>`<button class="dot" data-n="${n}" aria-label="${v.name} ${n}" title="${n}"></button>`).join('')}
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  grid.addEventListener('click', (e)=>{
+    const dot = e.target.closest('.dot');
+    if(!dot) return;
+    const wrap = dot.closest('.dots');
+    const key = wrap.dataset.key;
+    const n = Number(dot.dataset.n);
+    state.virtues[key] = (state.virtues[key] === n) ? 0 : n;
+    renderVirtues();
+    scheduleSave(false);
+  });
+
+  function renderVirtues(){
+    document.querySelectorAll('.dots').forEach(wrap=>{
+      const key = wrap.dataset.key;
+      const val = state.virtues[key];
+      wrap.querySelectorAll('.dot').forEach(dot=>{
+        dot.classList.toggle('filled', Number(dot.dataset.n) <= val);
+      });
+    });
+  }
+
+  // ---------- text inputs ----------
+  const fieldMap = {controlInput:'control', goodInput:'good', improveInput:'improve', tomorrowInput:'tomorrow'};
+  Object.keys(fieldMap).forEach(id=>{
+    $(id).addEventListener('input', (e)=>{
+      state[fieldMap[id]] = e.target.value;
+      scheduleSave(false);
+    });
+  });
+
+  // ---------- seal ----------
+  $('sealBtn').addEventListener('click', ()=>{
+    state.completed = !state.completed;
+    renderSeal();
+    scheduleSave(true);
+  });
+
+  function renderSeal(){
+    const seal = $('sealBtn');
+    seal.classList.toggle('stamped', state.completed);
+    seal.innerHTML = state.completed ? '確定済み' : '記録を<br>確定する';
+    $('sealCaption').textContent = state.completed
+      ? '今日の記録は確定しました。もう一度タップすると取り消せます'
+      : 'タップすると今日の記録が確定し、連続日数にカウントされます';
+  }
+
+  // ---------- storage ----------
+  async function loadToday(){
+    try{
+      const res = await storage.get(`stoic:${todayKey}`);
+      if(res && res.value){
+        const parsed = JSON.parse(res.value);
+        state = Object.assign(state, parsed);
+      }
+    }catch(err){
+      // no entry yet for today — fine
+    }
+    $('controlInput').value = state.control || "";
+    $('goodInput').value = state.good || "";
+    $('improveInput').value = state.improve || "";
+    $('tomorrowInput').value = state.tomorrow || "";
+    renderVirtues();
+    renderSeal();
+  }
+
+  function scheduleSave(refreshCalendar){
+    clearTimeout(saveTimer);
+    const doSave = async ()=>{
+      try{
+        await storage.set(`stoic:${todayKey}`, JSON.stringify(state));
+        flashSaved();
+        if(refreshCalendar){
+          await refreshStreakAndCalendar();
+        }else{
+          // keep today's cell/streak in sync without re-fetching all 30 days
+          updateTodayCellLocally();
+        }
+      }catch(err){
+        console.error('保存に失敗しました', err);
+        const note = $('saveNote');
+        note.textContent = '保存が混み合っています。数秒後にもう一度お試しください';
+        note.classList.add('show');
+      }
+    };
+    // text edits: debounce and don't hit calendar; seal toggle: save immediately and refresh
+    if(refreshCalendar){ doSave(); } else { saveTimer = setTimeout(doSave, 900); }
+  }
+
+  function updateTodayCellLocally(){
+    const cells = document.querySelectorAll('.cal-cell.today');
+    cells.forEach(c=> c.classList.toggle('done', !!state.completed));
+  }
+
+  function flashSaved(){
+    const note = $('saveNote');
+    note.textContent = '記録しました';
+    note.classList.add('show');
+    clearTimeout(flashSaved._t);
+    flashSaved._t = setTimeout(()=>note.classList.remove('show'), 1400);
+  }
+
+  // ---------- calendar + streak ----------
+  async function refreshStreakAndCalendar(){
+    const days = [];
+    const now = new Date();
+    for(let i=29;i>=0;i--){
+      const d = new Date(now);
+      d.setDate(d.getDate()-i);
+      days.push(d);
+    }
+
+    const results = await Promise.all(days.map(async d=>{
+      const k = dateKey(d);
+      try{
+        const res = await storage.get(`stoic:${k}`);
+        if(res && res.value){
+          const parsed = JSON.parse(res.value);
+          return {key:k, done: !!parsed.completed};
+        }
+      }catch(err){ /* no entry */ }
+      return {key:k, done:false};
+    }));
+
+    // render calendar
+    const cal = $('calGrid');
+    cal.innerHTML = '';
+    results.forEach(r=>{
+      const cell = document.createElement('div');
+      cell.className = 'cal-cell' + (r.done ? ' done' : '') + (r.key === todayKey ? ' today' : '');
+      cell.title = r.key + (r.done ? ' ・封印済み' : '');
+      cal.appendChild(cell);
+    });
+
+    // compute streak (consecutive days ending today or yesterday)
+    let streak = 0;
+    for(let i=results.length-1;i>=0;i--){
+      if(results[i].done){ streak++; }
+      else if(results[i].key === todayKey){ continue; }
+      else { break; }
+    }
+    $('streakNum').textContent = streak;
+  }
+
+  (async function init(){
+    await loadToday();
+    await refreshStreakAndCalendar();
+  })();
+})();
+</script>
+</body>
+</html>
